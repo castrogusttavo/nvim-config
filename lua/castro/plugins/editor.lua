@@ -94,7 +94,9 @@ require("mini.pairs").setup({
 })
 
 -- Formatação
-local oxfmt = { "oxfmt", "prettierd", "prettier", stop_after_first = true }
+-- O primeiro formatador disponível vence. O biome e o oxfmt só valem em projetos que
+-- têm a config deles (biome.json / .oxfmtrc.json); senão cai para o prettier.
+local oxfmt = { "biome", "oxfmt", "prettierd", "prettier", stop_after_first = true }
 require("conform").setup({
 	default_format_opts = {
 		timeout_ms = 3000,
