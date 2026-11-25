@@ -70,7 +70,8 @@ lazygit/config.yml             config do lazygit (ver Instalação)
 
 ## Atalhos
 
-O **leader é a barra de espaço**. Aperte Espaço e espere para o which-key mostrar as opções.
+O **leader é a barra de espaço**. Aperte Espaço e espere para o which-key mostrar as opções, ou use `;k`
+para buscar um atalho pelo nome. A lista pronta para consulta está em **[CHEATSHEET.md](CHEATSHEET.md)**.
 
 **Núcleo**
 
@@ -126,7 +127,8 @@ O **leader é a barra de espaço**. Aperte Espaço e espere para o which-key mos
 
 O Claude roda **num terminal separado**, não dentro do Neovim (o `ZR` mataria um terminal embutido).
 Abra o projeto no Neovim, e em outra aba do terminal, na mesma pasta, rode `claude --ide`
-(ou `/ide` dentro de uma sessão já aberta).
+(ou `/ide` dentro de uma sessão já aberta). Com **mais de um Neovim aberto no mesmo projeto** o
+`--ide` não escolhe sozinho: use `/ide` e selecione o certo, ou feche o que sobrar.
 
 | Teclas | Ação |
 |---|---|

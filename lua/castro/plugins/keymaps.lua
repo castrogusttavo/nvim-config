@@ -123,6 +123,7 @@ map({
 	{ ";e", Snacks.picker.diagnostics, desc = "Diagnósticos" },
 	{ ";c", Snacks.picker.lsp_incoming_calls, desc = "Chamadas de entrada (LSP)" },
 	{ ";n", Snacks.picker.notifications, desc = "Notificações" },
+	{ ";k", Snacks.picker.keymaps, desc = "Buscar atalhos (keymaps)" },
 	{
 		";g",
 		function()
