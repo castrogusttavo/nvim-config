@@ -235,6 +235,26 @@ map({
 	},
 })
 
+-- Claude Code (o Claude roda num terminal separado e se conecta ao Neovim)
+map({
+	{ "<leader>ab", "<cmd>ClaudeCodeAdd %<cr>", desc = "Claude: adicionar o buffer atual" },
+	{ "<leader>as", "<cmd>ClaudeCodeSend<cr>", mode = "v", desc = "Claude: enviar a seleção" },
+	{ "<leader>ai", "<cmd>ClaudeCodeStatus<cr>", desc = "Claude: status da conexão" },
+	{ "<leader>aa", "<cmd>ClaudeCodeDiffAccept<cr>", desc = "Claude: aceitar o diff" },
+	{ "<leader>ad", "<cmd>ClaudeCodeDiffDeny<cr>", desc = "Claude: recusar o diff" },
+})
+-- No oil, <leader>as adiciona o arquivo sob o cursor ao contexto do Claude
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "oil",
+	callback = function(ev)
+		keymap.set("n", "<leader>as", "<cmd>ClaudeCodeTreeAdd<cr>", {
+			buffer = ev.buf,
+			silent = true,
+			desc = "Claude: adicionar arquivo",
+		})
+	end,
+})
+
 -- codediff
 map({
 	{ "<leader>dv", "<cmd>CodeDiff<cr>", desc = "Liga/desliga o CodeDiff" },

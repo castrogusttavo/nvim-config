@@ -45,21 +45,9 @@ require("oil").setup({
 	},
 })
 
--- GitHub Copilot (autentique uma vez com :Copilot auth)
-require("copilot").setup({
-	suggestion = {
-		auto_trigger = true,
-		keymap = {
-			accept = "<C-l>",
-			accept_word = "<M-l>",
-			accept_line = "<M-S-l>",
-			next = "<M-]>",
-			prev = "<M-[>",
-			dismiss = "<C-]>",
-		},
-	},
-	filetypes = {
-		markdown = true,
-		help = true,
-	},
+-- Claude Code: integração com o editor (seleção, arquivos e diffs).
+-- O Claude roda num terminal SEPARADO (provider "none"), como recomenda o artigo; o
+-- plugin só sobe o servidor local e o Claude se conecta a ele (`claude --ide` ou `/ide`).
+require("claudecode").setup({
+	terminal = { provider = "none" },
 })

@@ -28,7 +28,7 @@ vim.pack.add({
 	-- Util
 	{ src = gh("folke/snacks.nvim") },
 	{ src = gh("stevearc/oil.nvim") },
-	{ src = gh("zbirenbaum/copilot.lua") },
+	{ src = gh("coder/claudecode.nvim") },
 	{ src = gh("rachartier/tiny-cmdline.nvim") },
 	-- LSP
 	{ src = gh("neovim/nvim-lspconfig") },

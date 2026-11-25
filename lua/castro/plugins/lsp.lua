@@ -14,7 +14,6 @@ require("mason-tool-installer").setup({
 		"vtsls",
 		"tsgo",
 		"rust-analyzer",
-		"copilot-language-server",
 	},
 	auto_update = false,
 	run_on_start = true,
