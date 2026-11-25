@@ -116,6 +116,8 @@ require("conform").setup({
 		scss = oxfmt,
 		["markdown.mdx"] = oxfmt,
 		lua = { "stylua" },
+		python = { "ruff_organize_imports", "ruff_format" },
+		go = { "goimports", "gofumpt" },
 		sh = { "shfmt" },
 		fish = { "fish_indent" },
 	},

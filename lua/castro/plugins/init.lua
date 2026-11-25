@@ -27,6 +27,7 @@ vim.pack.add({
 	{ src = gh("brenoprata10/nvim-highlight-colors") },
 	-- Util
 	{ src = gh("folke/snacks.nvim") },
+	{ src = gh("folke/which-key.nvim") },
 	{ src = gh("stevearc/oil.nvim") },
 	{ src = gh("coder/claudecode.nvim") },
 	{ src = gh("rachartier/tiny-cmdline.nvim") },

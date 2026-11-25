@@ -8,6 +8,7 @@ require("castro.utils.theme").load()
 
 local icons = require("castro.utils.icons")
 local ignore = require("castro.utils.ignore")
+local lualine_utils = require("castro.utils.lualine")
 
 -- Ícones (também simula o nvim-web-devicons para outros plugins)
 require("mini.icons").setup()
@@ -39,19 +40,23 @@ require("lualine").setup({
 		lualine_a = { "mode" },
 		lualine_b = { "branch" },
 		lualine_c = {
+			-- Nome do projeto (só aparece quando a raiz difere da pasta atual)
+			lualine_utils.root_dir(),
 			{ "filetype", icon_only = true, separator = "", padding = { left = 1, right = 0 } },
-			{ "filename", path = 1 },
+			{
+				lualine_utils.pretty_path({
+					length = 0,
+					relative = "cwd",
+					modified_hl = "MatchParen",
+					directory_hl = "",
+					filename_hl = "Bold",
+					modified_sign = "",
+					readonly_icon = " 󰌾 ",
+				}),
+			},
 		},
 		lualine_x = {
-			{
-				function()
-					return "󰑋 " .. vim.fn.reg_recording()
-				end,
-				cond = function()
-					return vim.fn.reg_recording() ~= ""
-				end,
-				color = { fg = "#dc322f", gui = "bold" },
-			},
+			lualine_utils.macro_recording(),
 			{
 				"diagnostics",
 				symbols = {

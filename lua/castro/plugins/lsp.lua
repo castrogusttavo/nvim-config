@@ -14,6 +14,21 @@ require("mason-tool-installer").setup({
 		"vtsls",
 		"tsgo",
 		"rust-analyzer",
+		-- Python
+		"basedpyright",
+		"ruff",
+		-- Go
+		"gopls",
+		"gofumpt",
+		"goimports",
+		-- PHP
+		"intelephense",
+		-- Bash, JSON, YAML, HTML, TOML
+		"bash-language-server",
+		"json-lsp",
+		"yaml-language-server",
+		"html-lsp",
+		"taplo",
 	},
 	auto_update = false,
 	run_on_start = true,
@@ -41,6 +56,15 @@ lsp.enable({
 	"cssls",
 	"tailwindcss",
 	"rust_analyzer",
+	"basedpyright",
+	"ruff",
+	"gopls",
+	"intelephense",
+	"bashls",
+	"jsonls",
+	"yamlls",
+	"html",
+	"taplo",
 })
 
 -- Servidor de TypeScript: vtsls (tsserver clássico) ou tsgo (TypeScript 7 nativo).

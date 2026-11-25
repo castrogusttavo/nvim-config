@@ -45,6 +45,24 @@ require("oil").setup({
 	},
 })
 
+-- Menu de atalhos: aperte Espaço (leader) e espere para ver as opções
+require("which-key").setup({
+	delay = 400,
+	spec = {
+		{ "<leader>a", group = "Claude Code" },
+		{ "<leader>b", group = "Buffers" },
+		{ "<leader>c", group = "Código (LSP)" },
+		{ "<leader>d", group = "Diff / apagar sem copiar" },
+		{ "<leader>g", group = "Git" },
+		{ "<leader>u", group = "UI" },
+		{ "<leader>y", group = "Copiar caminho" },
+		{ "g", group = "Ir para" },
+		{ "s", group = "Janelas" },
+		{ "t", group = "Abas" },
+		{ ";", group = "Pickers" },
+	},
+})
+
 -- Claude Code: integração com o editor (seleção, arquivos e diffs).
 -- O Claude roda num terminal SEPARADO (provider "none"), como recomenda o artigo; o
 -- plugin só sobe o servidor local e o Claude se conecta a ele (`claude --ide` ou `/ide`).

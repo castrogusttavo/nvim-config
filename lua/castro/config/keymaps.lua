@@ -15,6 +15,10 @@ map("n", "dw", 'vb"_d', opts)
 map("n", "+", "<C-a>", opts)
 map("n", "-", "<C-x>", opts)
 
+-- Avançar na jump list (Ctrl+o volta). O Ctrl+i nativo é o mesmo que Tab no terminal,
+-- e o Ctrl+m é o mesmo que Enter; por isso usamos Alt+o.
+map("n", "<M-o>", "<C-i>", { desc = "Avançar na jump list" })
+
 -- Selecionar tudo
 map("n", "<C-a>", "gg<S-v>G", opts)
 
