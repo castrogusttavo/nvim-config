@@ -1,0 +1,8 @@
+# Instalar: mkdir -p ~/.config/lazygit && ln -sf ~/.config/nvim/lazygit/config.yml ~/.config/lazygit/config.yml
+gui:
+  mouseEvents: false
+  scrollHeight: 30
+git:
+  autoFetch: false
+  diffRenderers:
+    - command: delta --dark --syntax-theme="Solarized (dark)" --paging=never
