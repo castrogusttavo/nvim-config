@@ -66,6 +66,7 @@ lua/castro/
 └── utils/                     ignore, lsp, theme, icons, tabline, lualine, lazygit, editor
 after/lsp/                     ajustes por servidor (o Neovim 0.12 mescla automaticamente)
 lazygit/config.yml             config do lazygit (ver Instalação)
+themes/ e colors/              temas monochrome e min (JSON do lumen-text + conversor em lua/castro/themes/vscode.lua)
 ```
 
 ## Atalhos
@@ -147,7 +148,7 @@ Se a conexão falhar: `:checkhealth claudecode`.
 
 | Comando | O que faz |
 |---|---|
-| `:Theme` (ou `<leader>ut`) | escolhe o tema: solarized-osaka ou as 6 variantes do gruvbox. A escolha é lembrada |
+| `:Theme` (ou `<leader>ut`) | escolhe o tema: solarized-osaka, **monochrome** e **min** dark/light (do lumen-text), **kanagawa** wave/dragon/lotus ou as 6 variantes do gruvbox. A escolha é lembrada |
 | `:TsServer [vtsls\|tsgo]` | alterna o servidor de TypeScript (vtsls ou o TypeScript 7 nativo). Sem argumento, mostra o atual |
 | `:ToggleFormatter` | liga/desliga a formatação ao salvar no buffer atual |
 | `:Mason`, `:MasonToolsInstallSync` | gerencia / instala servidores e formatadores |
@@ -184,6 +185,17 @@ bloqueava o editor por vários segundos.
   Treesitter (inerente à gramática de TS).
 - **Preview do oil:** desligado para arquivos acima de 100 KB (lockfiles e `.tsbuildinfo` travavam o editor).
 - **Tailwind:** os observadores de arquivo do cliente ficam desligados para todos os servidores.
+
+## Créditos dos temas
+
+- **monochrome-dark / monochrome-light:** do projeto lumen-text.
+- **min-dark / min-light:** [Min Theme](https://github.com/miguelsolorio/min-theme) de Miguel Solorio (licença MIT,
+  aviso em `themes/NOTICE-min-theme.txt`).
+
+Os JSONs ficam em `themes/` no formato de tema do VS Code, e `lua/castro/themes/vscode.lua` converte para o
+Neovim (cores de interface e de sintaxe, com valores derivados quando o tema não define algum). Para adicionar
+outro tema nesse formato: copie o JSON para `themes/`, crie `colors/<nome>.lua` chamando
+`require("castro.themes.vscode").load("<nome>", "dark"|"light")` e inclua em `lua/castro/utils/theme.lua`.
 
 ## Estado local (não versionado)
 

@@ -38,6 +38,13 @@ vim.pack.add({
 	-- UI
 	{ src = gh("craftzdog/solarized-osaka.nvim") },
 	{ src = gh("ellisonleao/gruvbox.nvim") },
+	{ src = gh("rebelot/kanagawa.nvim") },
+	{ src = gh("Mofiqul/dracula.nvim") },
+	{ src = gh("cranberry-clockworks/coal.nvim") },
+	{ src = gh("folke/tokyonight.nvim") },
+	{ src = gh("catppuccin/nvim"), name = "catppuccin" },
+	{ src = gh("rose-pine/neovim"), name = "rose-pine" },
+	{ src = gh("EdenEast/nightfox.nvim") },
 	{ src = gh("nvim-mini/mini.icons") },
 	{ src = gh("nvim-lualine/lualine.nvim") },
 	{ src = gh("b0o/incline.nvim") },

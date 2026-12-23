@@ -6,44 +6,38 @@ local SOLID_RIGHT_ARROW = "" -- nf-ple-lower_left_triangle (U+e0b8)
 local MAX_NAME_LENGTH = 20
 local TRUNCATE_TO = 17
 
----Setup highlight groups for the tabline
+---Cor (fg/bg) de um grupo de realce já resolvido
+local function hl_color(name, attr)
+	local h = vim.api.nvim_get_hl(0, { name = name, link = false })
+	return h[attr]
+end
+
+---Setup highlight groups for the tabline.
+---No solarized-osaka usa a paleta dele; nos outros temas deriva as cores dos grupos do tema.
 function M.setup()
+	local active_fg, active_bg, inactive_fg, inactive_bg, fill_bg
+
 	local ok, colors_mod = pcall(require, "solarized-osaka.colors")
-	if not ok then
-		vim.notify("tabline: solarized-osaka.colors not found", vim.log.levels.WARN)
-		return
+	if vim.g.colors_name == "solarized-osaka" and ok then
+		local colors = colors_mod.setup()
+		active_fg, active_bg = colors.base4, colors.yellow
+		inactive_fg, inactive_bg = colors.base0, colors.base02
+		fill_bg = "NONE" -- o fundo do solarized é transparente
+	else
+		local normal_fg, normal_bg = hl_color("Normal", "fg"), hl_color("Normal", "bg")
+		active_bg = hl_color("Keyword", "fg") or normal_fg
+		active_fg = normal_bg or hl_color("Normal", "bg")
+		inactive_fg = hl_color("Comment", "fg") or normal_fg
+		inactive_bg = hl_color("CursorLine", "bg") or hl_color("StatusLine", "bg")
+		fill_bg = normal_bg or "NONE"
 	end
-	local colors = colors_mod.setup()
 
-	-- Active tab: yellow background, white text
-	vim.api.nvim_set_hl(0, "TabLineActive", {
-		fg = colors.base4,
-		bg = colors.yellow,
-		bold = true,
-	})
-
-	-- Inactive tab: base02 background, base0 text
-	vim.api.nvim_set_hl(0, "TabLineInactive", {
-		fg = colors.base0,
-		bg = colors.base02,
-	})
-
-	-- Separator for active tab (yellow foreground, transparent background)
-	vim.api.nvim_set_hl(0, "TabLineSepActive", {
-		fg = colors.yellow,
-		bg = "NONE",
-	})
-
-	-- Separator for inactive tab (base02 foreground, transparent background)
-	vim.api.nvim_set_hl(0, "TabLineSepInactive", {
-		fg = colors.base02,
-		bg = "NONE",
-	})
-
-	-- Fill area (transparent)
-	vim.api.nvim_set_hl(0, "TabLineFill", {
-		bg = "NONE",
-	})
+	vim.api.nvim_set_hl(0, "TabLineActive", { fg = active_fg, bg = active_bg, bold = true })
+	vim.api.nvim_set_hl(0, "TabLineInactive", { fg = inactive_fg, bg = inactive_bg })
+	-- Os separadores (setas) pintam com a cor da aba sobre o fundo da área vazia
+	vim.api.nvim_set_hl(0, "TabLineSepActive", { fg = active_bg, bg = fill_bg })
+	vim.api.nvim_set_hl(0, "TabLineSepInactive", { fg = inactive_bg, bg = fill_bg })
+	vim.api.nvim_set_hl(0, "TabLineFill", { bg = fill_bg })
 end
 
 ---Get file icon using MiniIcons with fallback

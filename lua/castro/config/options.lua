@@ -53,7 +53,9 @@ opt.wildignore:append({ "*.o", "*.obj", "*.pyc", "*.class", "*.jar" })
 opt.splitbelow = true
 opt.splitright = true
 
--- Mensagens e linha de comando flutuantes (ui2, do Neovim 0.12)
+-- Mensagens e linha de comando flutuantes (ui2). No Neovim 0.13, timeout e altura
+-- do cmdline passaram para o 'messagesopt' (maxheight em % de 'lines').
+opt.messagesopt = "hit-enter,history:500,progress:c,maxheight:50,timeout:5000"
 require("vim._core.ui2").enable({
 	enable = true,
 	msg = {
@@ -85,9 +87,8 @@ require("vim._core.ui2").enable({
 			wmsg = "msg",
 			typed_cmd = "cmd",
 		},
-		cmd = { height = 0.5 },
 		dialog = { height = 0.5 },
-		msg = { height = 0.3, timeout = 5000 },
+		msg = { height = 0.3 },
 		pager = { height = 0.5 },
 	},
 })
