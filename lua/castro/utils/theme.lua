@@ -59,6 +59,10 @@ local readable = {
 	-- mais clara que o fundo: com a transparência do terminal vira um realce de vidro
 	CursorLine = { bg = "#484848" },
 	Comment = { fg = "#b4b4b4", italic = true },
+	-- no buscador: a pasta antes do nome do arquivo (arquivos ocultos e ignorados também)
+	SnacksPickerDir = { fg = "#a8a8a8" },
+	SnacksPickerPathHidden = { fg = "#a8a8a8" },
+	SnacksPickerPathIgnored = { fg = "#8c8c8c" },
 }
 
 local function clear_backgrounds()
