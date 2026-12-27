@@ -50,6 +50,17 @@ local see_through = {
 	"WinSeparator", "MsgArea", "StatusLine", "StatusLineNC", "TabLineFill",
 }
 
+-- sobre o vidro, os cinzas pensados para fundo preto somem
+local readable = {
+	LineNr = { fg = "#a8a8a8" },
+	LineNrAbove = { fg = "#a8a8a8" },
+	LineNrBelow = { fg = "#a8a8a8" },
+	CursorLineNr = { fg = "#ffb53f", bold = true },
+	-- mais clara que o fundo: com a transparência do terminal vira um realce de vidro
+	CursorLine = { bg = "#484848" },
+	Comment = { fg = "#b4b4b4", italic = true },
+}
+
 local function clear_backgrounds()
 	if vim.o.background ~= "dark" then
 		return
@@ -62,6 +73,9 @@ local function clear_backgrounds()
 	for _, name in ipairs(groups) do
 		local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
 		hl.bg, hl.ctermbg = nil, nil
+		vim.api.nvim_set_hl(0, name, hl)
+	end
+	for name, hl in pairs(readable) do
 		vim.api.nvim_set_hl(0, name, hl)
 	end
 end
