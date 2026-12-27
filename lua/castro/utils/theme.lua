@@ -43,6 +43,37 @@ M.themes = {
 
 local default = "solarized-osaka"
 
+-- Nos temas escuros o editor não pinta fundo: fica o do terminal, com a mesma transparência.
+-- Menus flutuantes, seleção e linha do cursor continuam com cor própria.
+local see_through = {
+	"Normal", "NormalNC", "SignColumn", "LineNr", "CursorLineNr", "EndOfBuffer", "FoldColumn",
+	"WinSeparator", "MsgArea", "StatusLine", "StatusLineNC", "TabLineFill",
+}
+
+local function clear_backgrounds()
+	if vim.o.background ~= "dark" then
+		return
+	end
+	local groups = vim.list_extend({}, see_through)
+	-- o meio da statusline (seções c e x do lualine)
+	for _, prefix in ipairs({ "lualine_c", "lualine_x" }) do
+		vim.list_extend(groups, vim.fn.getcompletion(prefix, "highlight"))
+	end
+	for _, name in ipairs(groups) do
+		local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
+		hl.bg, hl.ctermbg = nil, nil
+		vim.api.nvim_set_hl(0, name, hl)
+	end
+end
+
+-- agendado: o lualine e a tabline refazem as cores deles no mesmo evento
+vim.api.nvim_create_autocmd({ "ColorScheme", "VimEnter" }, {
+	group = vim.api.nvim_create_augroup("castro_see_through", { clear = true }),
+	callback = function()
+		vim.schedule(clear_backgrounds)
+	end,
+})
+
 function M.apply(theme)
 	if theme.scheme == "gruvbox" then
 		require("gruvbox").setup({

@@ -26,7 +26,7 @@ function M.setup()
 	else
 		local normal_fg, normal_bg = hl_color("Normal", "fg"), hl_color("Normal", "bg")
 		active_bg = hl_color("Keyword", "fg") or normal_fg
-		active_fg = normal_bg or hl_color("Normal", "bg")
+		active_fg = normal_bg or "#121212"
 		inactive_fg = hl_color("Comment", "fg") or normal_fg
 		inactive_bg = hl_color("CursorLine", "bg") or hl_color("StatusLine", "bg")
 		fill_bg = normal_bg or "NONE"
