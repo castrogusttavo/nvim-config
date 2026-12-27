@@ -148,7 +148,7 @@ Se a conexão falhar: `:checkhealth claudecode`.
 
 | Comando | O que faz |
 |---|---|
-| `:Theme` (ou `<leader>ut`) | escolhe o tema: solarized-osaka, **monochrome** e **min** dark/light (do lumen-text), **kanagawa** wave/dragon/lotus ou as 6 variantes do gruvbox. A escolha é lembrada |
+| `:Theme` (ou `<leader>ut`) | escolhe o tema: solarized-osaka, **monochrome** e **min** dark/light (do lumen-text), **kanagawa** wave/dragon/lotus, **matte black** ou as 6 variantes do gruvbox. A escolha é lembrada |
 | `:TsServer [vtsls\|tsgo]` | alterna o servidor de TypeScript (vtsls ou o TypeScript 7 nativo). Sem argumento, mostra o atual |
 | `:ToggleFormatter` | liga/desliga a formatação ao salvar no buffer atual |
 | `:Mason`, `:MasonToolsInstallSync` | gerencia / instala servidores e formatadores |

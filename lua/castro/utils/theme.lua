@@ -38,6 +38,7 @@ M.themes = {
 	{ name = "carbonfox", scheme = "carbonfox", background = "dark" },
 	{ name = "dayfox", scheme = "dayfox", background = "light" },
 	{ name = "dawnfox", scheme = "dawnfox", background = "light" },
+	{ name = "matte black", scheme = "matteblack", background = "dark" },
 }
 
 local default = "solarized-osaka"

@@ -45,6 +45,7 @@ vim.pack.add({
 	{ src = gh("catppuccin/nvim"), name = "catppuccin" },
 	{ src = gh("rose-pine/neovim"), name = "rose-pine" },
 	{ src = gh("EdenEast/nightfox.nvim") },
+	{ src = gh("tahayvr/matteblack.nvim") },
 	{ src = gh("nvim-mini/mini.icons") },
 	{ src = gh("nvim-lualine/lualine.nvim") },
 	{ src = gh("b0o/incline.nvim") },
